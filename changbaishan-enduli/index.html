@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长白山恩都里 — 烂尾项目盘活成山下夜经济街区 · 二道白河</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+html { font-size: 17px; }
+
+:root {
+  --clr-primary: #2F5D50;
+  --clr-primary-light: #4A8574;
+  --clr-primary-dark: #12241E;
+  --clr-accent: #C9A227;
+}
+
+.hero {
+  background: linear-gradient(160deg, #0C1A16 0%, #1E3D34 38%, #2F5D50 70%, #4A8574 100%);
+}
+.hero::before {
+  background: radial-gradient(ellipse at 18% 82%, rgba(201,162,39,0.20) 0%, transparent 55%),
+              radial-gradient(ellipse at 82% 18%, rgba(74,133,116,0.20) 0%, transparent 50%);
+}
+
+#parkmap { width: 100%; height: 520px; border-radius: var(--radius-lg); z-index: 0; }
+#satmap { width: 100%; height: 420px; border-radius: var(--radius-lg); z-index: 0; margin-top: 1rem; }
+@media (max-width: 768px) { #parkmap, #satmap { height: 300px; } }
+
+.zone-card { border-left: 4px solid var(--clr-accent); padding: 1rem 1.2rem; background: var(--clr-card-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.zone-card h4 { font-family: 'DM Sans', sans-serif; font-size: 1.02rem; font-weight: 600; color: var(--clr-primary-dark); }
+.zone-card p { font-size: 0.87rem; color: var(--clr-text-secondary); margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+
+<!-- ====== 1. HERO ====== -->
+<header class="hero">
+  <div class="container">
+    <h1>长白山恩都里</h1>
+    <p class="hero-subtitle">二道白河左岸一处2018年停工的烂尾项目，由长白山管委会专班盘活，2025年6月开街。50余家商铺、13个民宿品牌、近500间客房，开业以来累计接待近300万人次，试图把「清晨上山、傍晚离镇」改成「夜宿山下」。</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-number">2025.6</div><div class="kpi-label">开街时间</div></div>
+      <div class="kpi-card"><div class="kpi-number">50+</div><div class="kpi-label">家商铺</div></div>
+      <div class="kpi-card"><div class="kpi-number">近500</div><div class="kpi-label">间客房 · 13个品牌</div></div>
+      <div class="kpi-card"><div class="kpi-number">近300万</div><div class="kpi-label">人次 · 开街以来累计</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ====== 2. PROJECT OVERVIEW ====== -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-header reveal"><h2>项目概览</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>项目名称</h3><p class="f-body">长白山恩都里休闲度假商旅社区</p><p class="f-caption">「恩都里」为满语，意为神圣之地；满族文化是街区的主线</p></div>
+      <div class="card"><h3>开街时间</h3><p class="f-body">2025年6月13日</p><p class="f-caption">2025年12月26日获评吉林省省级旅游休闲街区</p></div>
+      <div class="card"><h3>地理位置</h3><p class="f-body">吉林省延边州安图县二道白河镇</p><p class="f-caption">长白山池北区，二道白河左岸，G331沿边开放旅游大通道沿线</p></div>
+      <div class="card"><h3>前身</h3><p class="f-body">烂尾项目「祚荣府」</p><p class="f-caption">2018年因合作方资金链断裂停工并进入破产程序，由长白山党工委、管委会专班攻坚盘活</p></div>
+      <div class="card"><h3>运营主体</h3><p class="f-body">长白山恩都里商业管理有限公司</p><p class="f-caption">管委会主导盘活，专业公司负责招商与运营</p></div>
+      <div class="card"><h3>核心命题</h3><p class="f-body">把过境客变成过夜客</p><p class="f-caption">二道白河长期是「清晨上山、傍晚离镇」的中转站，街区要补的是夜间与住宿</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:1.5rem;"><h3>项目简介</h3>
+      <p class="f-body">恩都里在长白山北坡脚下的二道白河镇，紧挨二道白河，处在G331沿边开放旅游大通道上。这块地原来的项目叫祚荣府，2018年合作方资金链断裂，工程停摆，进入破产程序，一放就是几年。长白山党工委和管委会成立专班把它盘下来，改造成一条以满族文化为主题的休闲街区，2025年6月13日开街。体量不大：50余家商铺、16家创意餐厅、13个中高端民宿品牌、近500间客房，餐饮区约9000平方米，一期商铺出租率93%，其中两成是吉林省首店、三成是城市首店、三成是本地首创。开街以来累计接待游客近300万人次，2025至2026冰雪季街区客流同比增长30%，年轻游客占比超过60%。它的价值不在规模，在于把「山下留人」这件事做了一次完整试验：用夜游、演艺、餐饮和住宿四条腿，去接一个原本只路过不过夜的市场。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 3. DESIGN & CONSTRUCTION ====== -->
+<section class="section section-alt" id="design">
+  <div class="container">
+    <div class="section-header reveal"><h2>设计与建设：存量改造，不是平地新建</h2><div class="section-line"></div></div>
+    <div class="card reveal">
+      <p class="f-body">恩都里的建设逻辑和新建文旅小镇完全不同。它接手的是一个停了几年的半成品，结构、机电、外立面都已经定了大半，能改的是内部功能、立面表皮、景观与街区组织。这种改造的优势是周期短、投资省、区位现成；限制是空间尺度、柱网、层高都被原设计锁死，业态排布只能顺着既有骨架走。项目最终把主体做成一条沿河展开的商业街，商铺沿街布置，民宿成组退到二线，餐饮集中在街区中段，演艺与集散放在街口，形成一个从「进街—吃—逛—看—住」的线性动线。这个动线设计的关键不在建筑，而在时间：白天靠过路客流，傍晚靠演艺聚人，夜里靠住宿留下。</p>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="card"><h3>存量盘活</h3><p class="f-body">从烂尾到开街</p><p class="f-caption">前身祚荣府2018年停工破产，管委会专班接手，改造后于2025年6月开街，周期明显短于新建同类项目。</p></div>
+      <div class="card"><h3>满族文化主线</h3><p class="f-body">从命名到演艺</p><p class="f-caption">「恩都里」为满语；街区以满族文化组织视觉与内容，巡游、服饰、餐饮命名都沿这条线走。</p></div>
+      <div class="card"><h3>沿河线性布局</h3><p class="f-body">一条街串起四段</p><p class="f-caption">商铺沿街、民宿退到二线、餐饮居中、演艺放在街口，动线简单，游客不容易迷路。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 4. TECHNICAL INDICATORS SUMMARY TABLE ====== -->
+<section class="section" id="tech-summary">
+  <div class="container">
+    <div class="section-header reveal"><h2>技术指标总表</h2><div class="section-line"></div></div>
+    <div class="card reveal" style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>指标类别</th><th>指标名称</th><th>数值</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>基础</td><td>开街时间</td><td class="num">2025年6月13日</td><td>2025年12月获评省级旅游休闲街区</td></tr>
+          <tr><td>基础</td><td>位置</td><td class="num">安图县二道白河镇</td><td>长白山池北区，二道白河左岸</td></tr>
+          <tr><td>基础</td><td>前身</td><td class="num">祚荣府</td><td>2018年停工并进入破产程序</td></tr>
+          <tr><td>业态</td><td>商铺数量</td><td class="num">50余家</td><td>含吉林省首店约占20%</td></tr>
+          <tr><td>业态</td><td>创意餐厅</td><td class="num">16家</td><td>餐饮区约9000平方米</td></tr>
+          <tr><td>业态</td><td>民宿品牌</td><td class="num">13个</td><td>中高端定位</td></tr>
+          <tr><td>规模</td><td>客房数量</td><td class="num">近500间</td><td>分布在各民宿组团</td></tr>
+          <tr><td>运营</td><td>一期商铺出租率</td><td class="num">93%</td><td>开街初期口径</td></tr>
+          <tr><td>运营</td><td>日均客流</td><td class="num">6000人以上</td><td>最大瞬时承载约1.2万人</td></tr>
+          <tr><td>运营</td><td>累计接待</td><td class="num">近300万人次</td><td>开街以来累计</td></tr>
+          <tr><td>运营</td><td>冰雪季客流增幅</td><td class="num">同比 +30%</td><td>2025—2026冰雪季，年轻游客占比超60%</td></tr>
+          <tr><td>就业</td><td>常设岗位</td><td class="num">500多个</td><td>辐射带动千余名从业者增收</td></tr>
+          <tr><td>建设</td><td>二期</td><td class="num">推进中</td><td>与一期错位，主打非遗展示、美食与文创</td></tr>
+        </tbody>
+      </table>
+      <p class="f-caption" style="margin-top:0.8rem;">综合人民日报、吉林日报、长白山管委会官网与广州日报新花城报道整理；项目未公开总投资额与建筑面积，页面不列估值。不同来源对商铺与品牌数量存在少量差异，取较新口径。数据截至2026年11月。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 5. SPATIAL LAYOUT (MAPS + SVG + ZONES) ====== -->
+<section class="section section-alt" id="spatial-layout">
+  <div class="container">
+    <div class="section-header reveal"><h2>空间布局：一条沿河展开的线性街区</h2><div class="section-line"></div></div>
+
+    <!-- Map (NO reveal class — 红线) -->
+    <div>
+      <div class="map-legend">
+        <span><span class="dot" style="background:#2F5D50;"></span> 长白山恩都里</span>
+      </div>
+      <div id="parkmap"></div>
+      <div id="map-fallback" class="map-fallback">地图瓦片加载超时，请检查网络连接后刷新页面。</div>
+      <div id="satmap"></div>
+      <p class="f-caption" style="margin-top:0.5rem;">坐标经高德POI核对（GCJ-02，与高德瓦片同坐标系，直接显示）；金色虚线为街区范围示意圈。街区为连续商业界面，无独立分区POI，故只标主街一处。右上角图层按钮可切换街道图 / 卫星图。</p>
+    </div>
+
+    <!-- SVG Spatial Structure Diagram -->
+    <div class="reveal" style="margin-top:1.5rem;">
+      <div class="svg-container">
+        <svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg">
+          <rect width="880" height="620" fill="#0B1713"/>
+          <text x="24" y="34" fill="#7FA294" font-size="12" font-family="DM Mono">长白山恩都里 · 空间结构示意（非等比例）</text>
+          <g transform="translate(846,38)"><polygon points="0,-16 -6,5 0,0 6,5" fill="#C9A227"/><text x="0" y="-22" fill="#C9A227" font-size="11" font-family="DM Sans" text-anchor="middle">N</text></g>
+
+          <!-- 二道白河 -->
+          <path d="M60 96 C 200 150, 300 120, 440 170 C 580 220, 700 190, 820 240" fill="none" stroke="#2E6B7A" stroke-width="18" opacity="0.55"/>
+          <text x="96" y="88" fill="#6FA5B4" font-size="10" font-family="DM Sans">二道白河</text>
+
+          <!-- 街区带 -->
+          <rect x="96" y="230" width="700" height="92" rx="10" fill="rgba(47,93,80,0.34)" stroke="#4A8574" stroke-width="1.2"/>
+          <text x="446" y="266" text-anchor="middle" fill="#D6E8E0" font-size="13" font-family="DM Sans" font-weight="700">主街商业带 · 50余家商铺</text>
+          <text x="446" y="290" text-anchor="middle" fill="#A9C6BA" font-size="8.5" font-family="DM Sans">省首店约两成 · 城市首店约三成 · 本地首创约三成</text>
+
+          <!-- 街口演艺 -->
+          <rect x="96" y="342" width="210" height="150" rx="10" fill="rgba(201,162,39,0.18)" stroke="#C9A227" stroke-width="1.2"/>
+          <text x="201" y="408" text-anchor="middle" fill="#F1DFAE" font-size="13" font-family="DM Sans" font-weight="700">街口演艺区</text>
+          <text x="201" y="430" text-anchor="middle" fill="#D6C089" font-size="8.5" font-family="DM Sans">巡游 · 火舞 · 光影</text>
+
+          <!-- 餐饮 -->
+          <rect x="326" y="342" width="210" height="150" rx="8" fill="rgba(47,93,80,0.28)" stroke="#4A8574" stroke-width="1"/>
+          <text x="431" y="408" text-anchor="middle" fill="#D6E8E0" font-size="13" font-family="DM Sans" font-weight="700">餐饮区</text>
+          <text x="431" y="430" text-anchor="middle" fill="#A9C6BA" font-size="8.5" font-family="DM Sans">16家创意餐厅 · 约9000㎡</text>
+
+          <!-- 民宿 -->
+          <rect x="556" y="342" width="240" height="150" rx="10" fill="rgba(201,162,39,0.12)" stroke="#C9A227" stroke-width="1.2"/>
+          <text x="676" y="404" text-anchor="middle" fill="#F1DFAE" font-size="13" font-family="DM Sans" font-weight="700">民宿组团</text>
+          <text x="676" y="426" text-anchor="middle" fill="#D6C089" font-size="8.5" font-family="DM Sans">13个品牌 · 近500间客房</text>
+          <text x="676" y="446" text-anchor="middle" fill="#D6C089" font-size="8.5" font-family="DM Sans">退到二线，避开主街噪音</text>
+
+          <!-- 入口 -->
+          <rect x="96" y="512" width="700" height="34" rx="6" fill="rgba(255,255,255,0.05)" stroke="#3E6A5C" stroke-width="0.8"/>
+          <text x="446" y="534" text-anchor="middle" fill="#8FB8A8" font-size="9.5" font-family="DM Sans">主入口与集散 · 近长白山站 · G331沿线</text>
+
+          <text x="446" y="580" text-anchor="middle" fill="#5D8577" font-size="9" font-family="DM Sans">注：分区为功能归类，非官方分区名称</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Zone Detail Cards -->
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="zone-card"><h4>主街商业带</h4><p>沿二道白河展开的一条街，50余家商铺连续排布。首店比例是招商时的主要抓手，用来制造「只有这里有」的理由。</p></div>
+      <div class="zone-card"><h4>街口演艺区</h4><p>巡游、火舞、光影都放在街口，时间集中在傍晚到夜里。作用是先把人聚起来，再把人往街里引。</p></div>
+      <div class="zone-card"><h4>餐饮区</h4><p>16家创意餐厅集中在街区中段，约9000平方米。餐饮是全天候的，白天接游客，晚上接住客。</p></div>
+      <div class="zone-card"><h4>民宿组团</h4><p>13个品牌、近500间客房，位置退到主街二线，避开演出噪音。住宿是这个项目真正的胜负手。</p></div>
+      <div class="zone-card"><h4>沿河界面</h4><p>二道白河构成街区的自然边界，也是景观与拍照的主要朝向。冬季河面结冰后，界面会换一套用法。</p></div>
+      <div class="zone-card"><h4>冬季场景</h4><p>冰雪季靠雪雕与灯光把街区重新组织一遍，2025至2026冰雪季客流同比增长30%，年轻游客超过六成。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 6. INVESTMENT TIMELINE ====== -->
+<section class="section" id="investment">
+  <div class="container">
+    <div class="section-header reveal"><h2>投资与建设时序</h2><div class="section-line"></div></div>
+    <div class="card reveal"><div class="timeline">
+      <div class="timeline-item"><div class="timeline-year">2018年</div><div class="timeline-content"><h4>原项目停工</h4><p>祚荣府因合作方资金链断裂停工，随后进入破产程序，地块闲置数年。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2023—2024年</div><div class="timeline-content"><h4>专班攻坚盘活</h4><p>长白山党工委、管委会成立专班，推动资产处置与改造方案，确定「满族文化 + 夜经济 + 住宿」的方向。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2025年6月13日</div><div class="timeline-content"><h4>开街</h4><p>一期正式运营，50余家商铺、16家创意餐厅、13个民宿品牌同步开业，一期商铺出租率93%。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2025年12月26日</div><div class="timeline-content"><h4>获评省级旅游休闲街区</h4><p>吉林省认定，开街半年即拿到省级牌子。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2025—2026冰雪季</div><div class="timeline-content"><h4>冬季验证</h4><p>街区以雪雕、灯光、演艺组织冬季场景，客流同比增长30%，年轻游客占比超过60%。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2026年</div><div class="timeline-content"><h4>转向四季经营</h4><p>推出消夏市集、非遗展演、猫冬生活季、粉雪节等，试图把季节性街区拉成全年运营。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2026年起</div><div class="timeline-content"><h4>二期推进</h4><p>二期与一期错位，主打非遗展示、美食与文创，定位「长白山非遗文化会客厅」。</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ====== 7. OPERATIONS ====== -->
+<section class="section section-alt" id="operations">
+  <div class="container">
+    <div class="section-header reveal"><h2>运营指标</h2><div class="section-line"></div></div>
+    <div class="card reveal" style="overflow-x:auto;">
+      <h3 style="margin-bottom:0.8rem;">客流与出租：开街首年的基本盘</h3>
+      <table class="data-table">
+        <thead><tr><th>指标</th><th>数值</th><th>口径与时点</th></tr></thead>
+        <tbody>
+          <tr><td>累计接待游客</td><td class="num">近300万人次</td><td>2025年6月开街至2026年秋</td></tr>
+          <tr><td>日均客流</td><td class="num">6000人以上</td><td>常态化运营期</td></tr>
+          <tr><td>最大瞬时承载</td><td class="num">约1.2万人</td><td>节假日峰值</td></tr>
+          <tr><td>一期商铺出租率</td><td class="num">93%</td><td>开街初期</td></tr>
+          <tr><td>冰雪季客流</td><td class="num">同比 +30%</td><td>2025—2026冰雪季</td></tr>
+          <tr><td>年轻游客占比</td><td class="num">超60%</td><td>冰雪季口径</td></tr>
+        </tbody>
+      </table>
+      <p class="f-caption" style="margin-top:0.8rem;">项目未公开营业额、客单价与客房入住率，页面不列估算值。累计客流与日均客流为项目方与媒体报道口径，两者在时间跨度上不完全对应。</p>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="card"><h3>招商结构</h3><p><span class="f-data">50+</span> 家商铺</p><p class="f-caption">吉林省首店约20%、城市首店约30%、本地首创约30%，首店率是吸引年轻客群的主要手段。</p></div>
+      <div class="card"><h3>住宿供给</h3><p><span class="f-data">近500</span> 间客房</p><p class="f-caption">13个中高端民宿品牌，是「过夜」这件事的物理基础，也是二消的主要入口。</p></div>
+      <div class="card"><h3>就业带动</h3><p><span class="f-data">500+</span> 个岗位</p><p class="f-caption">常设岗位500多个，辐射带动千余名从业者增收，是管委会推动盘活的重要考量。</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:1.5rem;">
+      <h3>与二道白河的关系</h3>
+      <p class="f-body">二道白河镇过去是典型的中转站：游客清晨从镇上出发上山，傍晚下山直接回城，镇上的商业只服务于上山前后的几个小时。恩都里要改的是这个时间结构，办法是把傍晚到夜里的时段填满——巡游、火舞、光影、餐饮、住宿依次接上，让「下山」之后还有事情可做。这套逻辑成立的前提有两个：一是住宿供给必须足量，所以近500间客房是核心而不是配套；二是内容必须每天都有，所以演艺是常态化的而不是节庆化的。从开街首年的数据看，日均6000人与93%的出租率说明基本盘成立，但冬季能否持续、二期能否错位，还没有答案。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 8. CORE TECH & SCALE ====== -->
+<section class="section" id="tech-scale">
+  <div class="container">
+    <div class="section-header reveal"><h2>核心技术与规模指标</h2><div class="section-line"></div></div>
+    <div class="grid-3 reveal">
+      <div class="card"><h3>商铺规模</h3><p><span class="f-data">50+</span> 家</p><p class="f-caption">沿主街连续排布</p></div>
+      <div class="card"><h3>客房规模</h3><p><span class="f-data">近500</span> 间</p><p class="f-caption">13个中高端民宿品牌</p></div>
+      <div class="card"><h3>餐饮面积</h3><p><span class="f-data">约9000</span> ㎡</p><p class="f-caption">16家创意餐厅</p></div>
+      <div class="card"><h3>出租率</h3><p><span class="f-data">93%</span></p><p class="f-caption">一期商铺，开街初期</p></div>
+      <div class="card"><h3>日均客流</h3><p><span class="f-data">6000+</span> 人</p><p class="f-caption">最大瞬时约1.2万人</p></div>
+      <div class="card"><h3>累计接待</h3><p><span class="f-data">近300万</span> 人次</p><p class="f-caption">开街以来累计</p></div>
+      <div class="card"><h3>首店比例</h3><p><span class="f-data">约80%</span> 为首店或首创</p><p class="f-caption">省首店20%、城市首店30%、本地首创30%</p></div>
+      <div class="card"><h3>就业岗位</h3><p><span class="f-data">500+</span> 个</p><p class="f-caption">常设岗位，带动千余人增收</p></div>
+      <div class="card"><h3>盘活周期</h3><p><span class="f-data">7</span> 年</p><p class="f-caption">2018年停工至2025年开街</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 9. FACILITIES ====== -->
+<section class="section section-alt" id="facilities">
+  <div class="container">
+    <div class="section-header reveal"><h2>配套设施体系</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>交通区位</h3><p class="f-body">紧邻长白山站 · G331沿线</p><p class="f-caption">位于长白山池北区，距北坡山门车程较短，是上山动线的必经地带，区位优势明显优于平地新建项目。</p></div>
+      <div class="card"><h3>演艺配套</h3><p class="f-body">常态化巡游与光影</p><p class="f-caption">街口设固定演艺点，18点后开始巡游与火舞，夜间光影秀收尾，构成每天重复的时间表。</p></div>
+      <div class="card"><h3>住宿配套</h3><p class="f-body">13个民宿品牌</p><p class="f-caption">中高端为主，近500间客房，是街区二消的核心入口，也是与镇上存量酒店竞争的主要产品。</p></div>
+      <div class="card"><h3>餐饮配套</h3><p class="f-body">16家创意餐厅</p><p class="f-caption">集中在中段，白天服务过路客，夜间服务住客，翻台压力集中在晚餐时段。</p></div>
+      <div class="card"><h3>冬季配套</h3><p class="f-body">雪雕 · 灯光 · 室内暖区</p><p class="f-caption">冰雪季以雪雕和灯光重构街区，但夜间交通覆盖、停车与便民服务点仍是短板。</p></div>
+      <div class="card"><h3>周边联动</h3><p class="f-body">云顶市集 · 长白山北坡</p><p class="f-caption">云顶市集以《盗墓笔记》IP运营，与恩都里形成相邻但不同的客群入口，两者存在分流也可能互相导流。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 10. NEWS ====== -->
+<section class="section" id="news">
+  <div class="container">
+    <div class="section-header reveal"><h2>最新动态与展望</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>从冬季打卡到四季经营</h3><p class="f-body">2026年，街区把重心从「冰雪季爆红」转向全年运营，推出消夏市集、非遗展演、猫冬生活季、粉雪节等。这条路径的风险在于：四季各有主题，但每个主题都需要单独的内容与人力，成本不会因为分散而降低。</p></div>
+      <div class="card"><h3>二期错位</h3><p class="f-body">二期正在推进，定位「长白山非遗文化会客厅」，主打非遗展示、美食与文创，与一期的商业街形成内容上的分工。二期能否成立，取决于一期是否已经把人留够。</p></div>
+      <div class="card"><h3>人民日报的关注点</h3><p class="f-body">2026年10月29日，人民日报以「盘活闲置资产」为题报道该项目，把它作为长白山保护开发区处置烂尾项目、导入文旅业态的样本。官方叙事里，这是一个存量盘活案例，不是新建小镇案例。</p></div>
+      <div class="card"><h3>对同类项目的启示</h3><p class="f-body">恩都里说明，山下小镇要解决的不是「有没有商业」，而是「晚上有没有理由留下」。它用近500间客房和一套每天重复的夜间节目单去回答这个问题，代价是必须具备足够的住宿供给和持续的内容投入。缺任何一条，街区都会退回成白天的过路商业。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 11. RESOURCES ====== -->
+<section class="section section-alt" id="resources">
+  <div class="container">
+    <div class="section-header reveal"><h2>延伸资料库</h2><div class="section-line"></div></div>
+    <div class="reveal">
+      <div class="resource-group"><h4>权威报道</h4><ul>
+        <li><a href="http://finance.people.com.cn/BIG5/n1/2026/1029/c1004-40823505.html" target="_blank" rel="noopener">人民日报 — 吉林长白山保护开发区盘活闲置资产（2026-10-29）</a><span class="tag">盘活样本</span></li>
+        <li><a href="http://jlrbszb.dajilin.com/pc/paper/c/202607/08/content_1056286.html" target="_blank" rel="noopener">吉林日报 — 打造沿边文旅消费新地标（2026-07-08）</a></li>
+        <li><a href="https://huacheng.gz-cmc.com/pages/2026/11/11/e240e73b36644f09b6ceb6d7e972022e.html" target="_blank" rel="noopener">广州日报新花城 — 从冬季打卡到四季经营（2026-11-11）</a></li>
+      </ul></div>
+      <div class="resource-group"><h4>政府与官方</h4><ul>
+        <li><a href="http://www.changbaishan.gov.cn/zwgk/zwdt/zbsyw/202606/t20260622_270900.html" target="_blank" rel="noopener">长白山管委会 — 恩都里深耕文旅发展之路（2026-06-22）</a></li>
+        <li><a href="https://changbaishan.gov.cn/zwgk/zwdt/zbsyw/202509/t20250915_268284.html" target="_blank" rel="noopener">长白山管委会 — 沉浸式体验满族文化的文旅新地标（2025-09-15）</a></li>
+      </ul></div>
+      <div class="resource-group"><h4>视频</h4><ul>
+        <li><a href="https://search.bilibili.com/all?keyword=长白山恩都里" target="_blank" rel="noopener">B站 — 长白山恩都里相关视频</a></li>
+      </ul></div>
+      <p class="f-caption" style="margin-top:1.2rem;">数据核实说明：开街时间、前身项目、商铺与客房规模、出租率、客流与就业数据来自人民日报、吉林日报、长白山管委会官网与广州日报新花城报道；项目未公开总投资额、建筑面积、营业额、客单价与客房入住率，页面不列估值。不同报道对商铺数量（50余家）与民宿品牌数量（13个）口径一致，但商铺内部构成（16家餐厅、首店比例）来自不同时点，可能存在变动。日均客流6000人与累计近300万人次在时间跨度上不完全对应，分别标注。坐标经高德地图POI核对（GCJ-02），非实测。页面数据截至2026年11月。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 12. FLOATING NAVIGATION ====== -->
+<div class="floating-nav">
+  <a href="../" title="返回首页" aria-label="返回首页">&#127968;</a>
+  <a href="#" title="返回顶部" aria-label="返回顶部" id="back-to-top">&#8593;</a>
+</div>
+
+<!-- Visitor Counter -->
+<div class="visitor-counter">
+  <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+  &nbsp;|&nbsp;
+  <span id="busuanzi_container_site_pv">浏览 <span id="busuanzi_value_site_pv"></span> 次</span>
+</div>
+
+<!-- ====== SCRIPTS (China: Gaode tiles use GCJ-02; amap_search.py already returns GCJ-02 — DO NOT convert) ====== -->
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+// 坐标来源：高德 POI 返回 GCJ-02，高德瓦片同为 GCJ-02，直接使用，无需任何坐标转换
+
+var zonesGcj02 = [
+  { name: '长白山恩都里<br><small>安图县二道白河镇 · 省级旅游休闲街区</small>', lat: 42.423141, lng: 128.120158, color: '#2F5D50' }
+];
+
+function addZoneMarkers(targetMap, zones) {
+  zones.forEach(function(z) {
+    var label = z.name.replace(/<br><small>.*<\/small>/, '');
+    var icon = L.divIcon({
+      className: 'zone-marker',
+      html: '<div style="background:' + z.color + ';color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.85);font-family:\'DM Sans\',sans-serif;letter-spacing:0.02em;">' + label + '</div>',
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    L.marker([z.lat, z.lng], { icon: icon }).addTo(targetMap).bindPopup(z.name);
+  });
+}
+
+function initMap(mapId, defaultLayer, withBoundary) {
+  var el = document.getElementById(mapId);
+  if (!el) return null;
+  var map = L.map(mapId, { scrollWheelZoom: false }).setView([42.4231, 128.1202], 16);
+
+  var roadLayer = L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}', {
+    subdomains: ['1','2','3','4'],
+    attribution: '&copy; <a href="https://www.amap.com/">高德地图</a>',
+    maxZoom: 18
+  });
+  var satLayer = L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}', {
+    subdomains: ['1','2','3','4'],
+    attribution: '&copy; <a href="https://www.amap.com/">高德地图</a> 卫星',
+    maxZoom: 18
+  });
+
+  if (defaultLayer === 'sat') {
+    satLayer.addTo(map);
+    L.control.layers({ '卫星图': satLayer, '街道图': roadLayer }, null, { position: 'topright' }).addTo(map);
+  } else {
+    roadLayer.addTo(map);
+    L.control.layers({ '街道图': roadLayer, '卫星图': satLayer }, null, { position: 'topright' }).addTo(map);
+  }
+
+  addZoneMarkers(map, zonesGcj02);
+
+  if (withBoundary) {
+    L.circle([42.4231, 128.1202], { radius: 350, color: 'var(--clr-accent)', weight: 2, fill: false, dashArray: '6,4', opacity: 0.5 }).addTo(map);
+  }
+
+  setTimeout(function() { map.invalidateSize(); }, 800);
+  return map;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  initMap('parkmap', 'road', true);
+  initMap('satmap', 'sat', false);
+});
+
+// Scroll reveal
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el) { el.classList.add('visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(function(el) { observer.observe(el); });
+})();
+
+// Back to top
+document.getElementById('back-to-top').addEventListener('click', function(e) {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

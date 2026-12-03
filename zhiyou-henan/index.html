@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>只有河南·戏剧幻城 — 622亩夯土城里的21座剧场 · 郑州</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+html { font-size: 17px; }
+
+:root {
+  --clr-primary: #7A4E2D;
+  --clr-primary-light: #A9713F;
+  --clr-primary-dark: #2A1A0F;
+  --clr-accent: #D9A441;
+}
+
+.hero {
+  background: linear-gradient(160deg, #1C110A 0%, #4A2E18 38%, #7A4E2D 70%, #A9713F 100%);
+}
+.hero::before {
+  background: radial-gradient(ellipse at 18% 82%, rgba(217,164,65,0.22) 0%, transparent 55%),
+              radial-gradient(ellipse at 82% 18%, rgba(217,164,65,0.12) 0%, transparent 50%);
+}
+
+#parkmap { width: 100%; height: 520px; border-radius: var(--radius-lg); z-index: 0; }
+#satmap { width: 100%; height: 420px; border-radius: var(--radius-lg); z-index: 0; margin-top: 1rem; }
+@media (max-width: 768px) { #parkmap, #satmap { height: 300px; } }
+
+.zone-card { border-left: 4px solid var(--clr-accent); padding: 1rem 1.2rem; background: var(--clr-card-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.zone-card h4 { font-family: 'DM Sans', sans-serif; font-size: 1.02rem; font-weight: 600; color: var(--clr-primary-dark); }
+.zone-card p { font-size: 0.87rem; color: var(--clr-text-secondary); margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+
+<!-- ====== 1. HERO ====== -->
+<header class="hero">
+  <div class="container">
+    <h1>只有河南·戏剧幻城</h1>
+    <p class="hero-subtitle">建业集团与导演王潮歌合作，在郑州中牟622亩土地上建起21座剧场与一圈328米见方的夯土墙。2021年开城，2025年观剧人次超1800万，省外观众占八成，却连续两年亏损，2026年7月以30亿元易主。</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-number">622</div><div class="kpi-label">亩 · 占地面积</div></div>
+      <div class="kpi-card"><div class="kpi-number">21</div><div class="kpi-label">座剧场</div></div>
+      <div class="kpi-card"><div class="kpi-number">¥60亿</div><div class="kpi-label">总投资 · 约</div></div>
+      <div class="kpi-card"><div class="kpi-number">1800万</div><div class="kpi-label">人次 · 2025年观剧</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ====== 2. PROJECT OVERVIEW ====== -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-header reveal"><h2>项目概览</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>项目名称</h3><p class="f-body">只有河南·戏剧幻城</p><p class="f-caption">建业集团与王潮歌联合打造，2022年10月获评国家4A级旅游景区</p></div>
+      <div class="card"><h3>开城时间</h3><p class="f-body">2021年6月6日</p><p class="f-caption">2016至2017年立项，建设周期约四年；2021年10月入选文旅部首批国家级夜间文旅消费集聚区</p></div>
+      <div class="card"><h3>地理位置</h3><p class="f-body">河南省郑州市中牟县</p><p class="f-caption">郑州国际文化创意产业园内，距郑州市区约40公里</p></div>
+      <div class="card"><h3>投资与股权</h3><p class="f-body">总投资近 ¥60亿元</p><p class="f-caption">建业集团主导投资；2026年7月由中信资本旗下信宸资本以30亿元接手</p></div>
+      <div class="card"><h3>门票价格</h3><p class="f-body">一日普通票 ¥290 · 节假日 ¥320</p><p class="f-caption">每天近千名演员上演约1000分钟演出，票价含全部剧场</p></div>
+      <div class="card"><h3>核心形态</h3><p class="f-body">戏剧聚落，不是主题乐园</p><p class="f-caption">21座剧场同时运转，剧目单场总时长近800分钟，可同时容纳约1万名观众</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:1.5rem;"><h3>项目简介</h3>
+      <p class="f-body">只有河南在郑州东边约40公里的中牟，一片原本没有历史文化遗存的平地上。建业集团出钱，导演王潮歌出任总导演，从2016年前后立项，建了四年多，2021年6月6日开城。核心是一圈边长328米、高15米的夯土墙，墙内是21座剧场，墙外是百亩麦田。演出的题材全部落在河南：土地、粮食、黄河、1942年的大饥荒、火车站、工厂礼堂。开城五年，客流与口碑都做到了全国顶流：2025年观剧人次超过1800万，省外观众占比超过80%，18至40岁观众超过85%。但同一时期，重资产折旧、近千名演职人员的刚性人力成本、依赖门票的收入结构叠在一起，2024与2025两年合计亏损约1.18亿元，2026年7月建业以30亿元把项目卖给信宸资本，账面净值40.25亿元，相当于七五折到八折出手。这座城同时是中国内容做得最狠的项目，和财务结构最脆的项目。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 3. DESIGN & CONSTRUCTION ====== -->
+<section class="section section-alt" id="design">
+  <div class="container">
+    <div class="section-header reveal"><h2>设计与建设：先有戏剧，后有建筑</h2><div class="section-line"></div></div>
+    <div class="card reveal">
+      <p class="f-body">这个项目的建设顺序和常规文旅项目相反。常规做法是先定规划、再排建筑、最后填内容；这里是先有剧目结构，再倒推需要什么样的剧场。四年建设期里，创意、规划、建筑、剧场一直在变，项目一度取消了原设计中的柱阵，才形成后来夯土墙加麦田的格局。328米长的夯土墙反复取土打样，前后有三十多家设计顾问团队参与。分工上，戏剧归导演团队，建筑景观归建业团队，两套人马在同一块地上并行推进，边设计、边施工、边改。这种模式让内容与空间高度咬合，代价是工期和造价都不可控，立项时多家咨询机构的测算结论是「不可行」。</p>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="card"><h3>夯土墙</h3><p class="f-body">边长328米 · 高15米</p><p class="f-caption">四面围合的方形墙体，是园区的视觉主体与边界。取土与夯筑工艺反复打样，墙体本身即是最主要的拍照点。</p></div>
+      <div class="card"><h3>剧场群</h3><p class="f-body">21座剧场同时运转</p><p class="f-caption">室内剧场与室外场景混合布置，剧目单场总时长近800分钟，观众需按节目单自行取舍路线。</p></div>
+      <div class="card"><h3>百亩麦田</h3><p class="f-body">墙外的真实农田</p><p class="f-caption">麦子按农时真实种植与收割，闭园秀在麦田中进行。农业周期成为演出日历的一部分。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 4. TECHNICAL INDICATORS SUMMARY TABLE ====== -->
+<section class="section" id="tech-summary">
+  <div class="container">
+    <div class="section-header reveal"><h2>技术指标总表</h2><div class="section-line"></div></div>
+    <div class="card reveal" style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>指标类别</th><th>指标名称</th><th>数值</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>基础</td><td>开城时间</td><td class="num">2021年6月6日</td><td>建设周期约四年</td></tr>
+          <tr><td>基础</td><td>位置</td><td class="num">郑州市中牟县</td><td>郑州国际文化创意产业园</td></tr>
+          <tr><td>规模</td><td>占地面积</td><td class="num">622亩</td><td>约41.5公顷</td></tr>
+          <tr><td>规模</td><td>剧场数量</td><td class="num">21座</td><td>室内外混合</td></tr>
+          <tr><td>规模</td><td>夯土墙尺寸</td><td class="num">边长328米 · 高15米</td><td>四面围合</td></tr>
+          <tr><td>规模</td><td>同时容纳观众</td><td class="num">约1万人</td><td>全部剧场合计</td></tr>
+          <tr><td>演艺</td><td>剧目单场总时长</td><td class="num">近800分钟</td><td>每日轮演</td></tr>
+          <tr><td>演艺</td><td>演职人员</td><td class="num">近1000名</td><td>刚性人力成本的主要来源</td></tr>
+          <tr><td>投资</td><td>总投资</td><td class="num">近 ¥60亿元</td><td>建业集团主导</td></tr>
+          <tr><td>投资</td><td>2026年交易对价</td><td class="num">¥30亿元</td><td>信宸资本接手，项目作价25亿元</td></tr>
+          <tr><td>门票</td><td>一日普通票</td><td class="num">¥290</td><td>节假日 ¥320</td></tr>
+          <tr><td>运营</td><td>2025年观剧人次</td><td class="num">超1800万</td><td>截至2025年底累计超5800万</td></tr>
+          <tr><td>运营</td><td>2025年国庆中秋8天收入</td><td class="num">¥8141万元</td><td>综合收入</td></tr>
+          <tr><td>运营</td><td>2024年税后亏损</td><td class="num">¥6282万元</td><td>与建业电影小镇合并口径</td></tr>
+          <tr><td>运营</td><td>2025年税后亏损</td><td class="num">¥5530万元</td><td>同上口径</td></tr>
+          <tr><td>景区</td><td>等级</td><td class="num">国家4A级</td><td>2022年10月获评</td></tr>
+        </tbody>
+      </table>
+      <p class="f-caption" style="margin-top:0.8rem;">综合建业地产公告、界面新闻、大河网、凤凰网与项目公开信息整理；亏损为两项目合并口径，部分报道给出1.48亿元的另一算法，页面取公告披露的1.18亿元。数据截至2026年11月。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 5. SPATIAL LAYOUT (MAPS + SVG + ZONES) ====== -->
+<section class="section section-alt" id="spatial-layout">
+  <div class="container">
+    <div class="section-header reveal"><h2>空间布局：墙内剧场群，墙外麦田</h2><div class="section-line"></div></div>
+
+    <!-- Map (NO reveal class — 红线) -->
+    <div>
+      <div class="map-legend">
+        <span><span class="dot" style="background:#7A4E2D;"></span> 只有河南·戏剧幻城</span>
+      </div>
+      <div id="parkmap"></div>
+      <div id="map-fallback" class="map-fallback">地图瓦片加载超时，请检查网络连接后刷新页面。</div>
+      <div id="satmap"></div>
+      <p class="f-caption" style="margin-top:0.5rem;">坐标经高德POI核对（GCJ-02，与高德瓦片同坐标系，直接显示）；金色虚线为园区范围示意圈。剧场为室内空间，无独立分区POI，故只标主场馆一处。右上角图层按钮可切换街道图 / 卫星图。</p>
+    </div>
+
+    <!-- SVG Spatial Structure Diagram -->
+    <div class="reveal" style="margin-top:1.5rem;">
+      <div class="svg-container">
+        <svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg">
+          <rect width="880" height="620" fill="#150D07"/>
+          <text x="24" y="34" fill="#A08560" font-size="12" font-family="DM Mono">只有河南·戏剧幻城 · 空间结构示意（非等比例）</text>
+          <g transform="translate(846,38)"><polygon points="0,-16 -6,5 0,0 6,5" fill="#D9A441"/><text x="0" y="-22" fill="#D9A441" font-size="11" font-family="DM Sans" text-anchor="middle">N</text></g>
+
+          <!-- 麦田环 -->
+          <rect x="46" y="58" width="788" height="504" rx="14" fill="rgba(217,164,65,0.08)" stroke="#8A6A2E" stroke-width="1" stroke-dasharray="8,6"/>
+          <text x="70" y="84" fill="#C9A25E" font-size="9.5" font-family="DM Sans">百亩麦田 · 按农时种植收割 · 闭园秀场地</text>
+
+          <!-- 夯土墙方框 -->
+          <rect x="176" y="108" width="528" height="400" rx="6" fill="rgba(122,78,45,0.16)" stroke="#A9713F" stroke-width="3"/>
+          <text x="440" y="134" text-anchor="middle" fill="#F0D2A8" font-size="12" font-family="DM Mono">夯土墙 · 边长328米 · 高15米</text>
+
+          <!-- 剧场区块 -->
+          <rect x="200" y="152" width="230" height="140" rx="8" fill="rgba(122,78,45,0.34)" stroke="#C99A5E" stroke-width="1"/>
+          <text x="315" y="214" text-anchor="middle" fill="#F5DFC0" font-size="13" font-family="DM Sans" font-weight="700">室内主剧场群</text>
+          <text x="315" y="236" text-anchor="middle" fill="#D9BC96" font-size="8.5" font-family="DM Sans">大型坐席剧场 · 需按节目单排队</text>
+
+          <rect x="450" y="152" width="230" height="140" rx="8" fill="rgba(122,78,45,0.26)" stroke="#C99A5E" stroke-width="1"/>
+          <text x="565" y="214" text-anchor="middle" fill="#F5DFC0" font-size="13" font-family="DM Sans" font-weight="700">小型与实验剧场</text>
+          <text x="565" y="236" text-anchor="middle" fill="#D9BC96" font-size="8.5" font-family="DM Sans">行进式 · 观众随演员移动</text>
+
+          <rect x="200" y="312" width="230" height="130" rx="8" fill="rgba(217,164,65,0.16)" stroke="#D9A441" stroke-width="1.2"/>
+          <text x="315" y="368" text-anchor="middle" fill="#F7E4BE" font-size="13" font-family="DM Sans" font-weight="700">室外场景与广场</text>
+          <text x="315" y="390" text-anchor="middle" fill="#DDC08B" font-size="8.5" font-family="DM Sans">遗址坑 · 街面演出 · 集散</text>
+
+          <rect x="450" y="312" width="230" height="130" rx="8" fill="rgba(217,164,65,0.12)" stroke="#D9A441" stroke-width="1.2"/>
+          <text x="565" y="368" text-anchor="middle" fill="#F7E4BE" font-size="13" font-family="DM Sans" font-weight="700">配套商业与餐饮</text>
+          <text x="565" y="390" text-anchor="middle" fill="#DDC08B" font-size="8.5" font-family="DM Sans">麦浪餐厅 · 文创零售</text>
+
+          <rect x="200" y="462" width="480" height="30" rx="6" fill="rgba(255,255,255,0.06)" stroke="#8A6A2E" stroke-width="0.8"/>
+          <text x="440" y="482" text-anchor="middle" fill="#C9A25E" font-size="9.5" font-family="DM Sans">主入口与集散 · 实名预约入园</text>
+
+          <text x="440" y="540" text-anchor="middle" fill="#8A6A50" font-size="9" font-family="DM Sans">注：剧场分区为功能归类，非官方分区名称</text>
+          <text x="440" y="562" text-anchor="middle" fill="#6E5440" font-size="9" font-family="DM Sans">21座剧场的具体名称与位置请以当日节目单为准</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Zone Detail Cards -->
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="zone-card"><h4>室内主剧场群</h4><p>坐席规模最大的一批剧场，单场时长长、需提前排队。观众的行程通常围绕这几场安排，其余时间穿插小剧场。</p></div>
+      <div class="zone-card"><h4>小型与实验剧场</h4><p>行进式与沉浸式为主，观众跟着演员走，空间边界不清晰。这类剧场的容量小、周转快，是填充时间空档的主力。</p></div>
+      <div class="zone-card"><h4>室外场景与广场</h4><p>遗址坑、街面演出与集散功能混在一起。白天承担人流缓冲，夜间承接灯光与闭园环节。</p></div>
+      <div class="zone-card"><h4>配套商业与餐饮</h4><p>餐饮与文创集中在墙内一隅，规模不大。收入结构长期以门票为主，二消仍在培育，这是财务压力的直接来源之一。</p></div>
+      <div class="zone-card"><h4>夯土墙</h4><p>四面围合的方形墙体，既是空间边界也是最大的视觉符号。墙体的取土与夯筑工艺经过反复打样，是本项目最具辨识度的实体。</p></div>
+      <div class="zone-card"><h4>百亩麦田</h4><p>墙外的真实农田，按农时种植与收割。麦子的生长周期直接进入演出日历，闭园秀在田间完成，季节变化成为内容本身。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 6. INVESTMENT TIMELINE ====== -->
+<section class="section" id="investment">
+  <div class="container">
+    <div class="section-header reveal"><h2>投资与建设时序</h2><div class="section-line"></div></div>
+    <div class="card reveal"><div class="timeline">
+      <div class="timeline-item"><div class="timeline-year">2016—2017年</div><div class="timeline-content"><h4>立项</h4><p>建业集团与王潮歌启动合作，项目进入论证。多家咨询机构的测算结论为「不可行」，仍决定推进。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2017—2021年</div><div class="timeline-content"><h4>建设</h4><p>四年多的建设期。创意、规划、建筑、剧场同步变动，三十多家设计顾问团队参与，夯土墙反复取土打样。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2020年10月起</div><div class="timeline-content"><h4>导演组驻场排练</h4><p>300多人的团队在现场驻扎四个多月，30多个剧场每天排练、修改，900多名演员参与。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2021年6月6日</div><div class="timeline-content"><h4>开城</h4><p>正式对公众开放。开城前夜，总导演称自己失眠。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2021年10月</div><div class="timeline-content"><h4>入选国家级夜间文旅消费集聚区</h4><p>文旅部公布首批名单，项目入选。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2022年10月</div><div class="timeline-content"><h4>获评国家4A级景区</h4><p>开城不到一年半完成评级。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2024—2025年</div><div class="timeline-content"><h4>连续两年亏损</h4><p>与建业电影小镇合并口径，2024年税后亏损6282万元，2025年亏损5530万元。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2025年</div><div class="timeline-content"><h4>客流见顶</h4><p>单年观剧人次超1800万，累计突破5800万，省外观众占比超80%。</p></div></div>
+      <div class="timeline-item"><div class="timeline-year">2026年7月</div><div class="timeline-content"><h4>易主</h4><p>建业地产将「只有河南」与建业电影小镇打包以30亿元出售给中信资本旗下信宸资本，前者作价25亿元。运营团队与创作方向暂不变。</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ====== 7. OPERATIONS ====== -->
+<section class="section section-alt" id="operations">
+  <div class="container">
+    <div class="section-header reveal"><h2>运营指标</h2><div class="section-line"></div></div>
+    <div class="card reveal" style="overflow-x:auto;">
+      <h3 style="margin-bottom:0.8rem;">客流与财务：两条反向的曲线</h3>
+      <table class="data-table">
+        <thead><tr><th>年份</th><th>观剧人次</th><th>税后损益</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>2021年</td><td class="num">开城首年</td><td class="num">未见公开</td><td>6月开城，受疫情反复影响</td></tr>
+          <tr><td>2024年</td><td class="num">未见分项披露</td><td class="num">−¥6282万元</td><td>与建业电影小镇合并口径</td></tr>
+          <tr><td>2025年</td><td class="num">超1800万</td><td class="num">−¥5530万元</td><td>同上；累计观剧人次突破5800万</td></tr>
+        </tbody>
+      </table>
+      <p class="f-caption" style="margin-top:0.8rem;">亏损为管理账目估算、未经审计；部分报道给出两年合计1.48亿元的另一算法。项目收入长期以门票为主，二消与衍生品仍在培育，回本周期被业内估算为15至20年。</p>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:1.5rem;">
+      <div class="card"><h3>客群结构</h3><p><span class="f-data">80%+</span> 省外观众</p><p class="f-caption">境外游客来源超50国；18至40岁观众占比超85%，重游率高于传统主题乐园。</p></div>
+      <div class="card"><h3>单日峰值</h3><p><span class="f-data">12万</span> 人次</p><p class="f-caption">2026年五一假期单日峰值；2025年国庆中秋8天综合收入8141万元。</p></div>
+      <div class="card"><h3>收入结构</h3><p><span class="f-data">门票为主</span></p><p class="f-caption">二消、衍生品与住宿仍在培育。近千名演职人员的刚性人力成本与高额折旧构成固定支出。</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:1.5rem;">
+      <h3>一处结构性矛盾</h3>
+      <p class="f-body">这个项目说明，内容强度与财务健康不是同一件事。1800万人次、80%省外客、4.9分口碑，放在任何一座文旅项目上都是顶配；但投资近60亿元、近千名演职人员、每天近1000分钟演出，固定成本高到必须靠极高的日均客流才能摊平，而客流又被季节与假期切得很碎。收入端过度依赖290元的门票，二消没有长起来，两端一挤，账面就是连续亏损。2026年的交易对价30亿元，对应账面净值40.25亿元，折价约两成半。买方保留全部剧目、创作方向与运营团队，说明买方认可内容资产的价值，只是不接受原来的资产负债表。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 8. CORE TECH & SCALE ====== -->
+<section class="section" id="tech-scale">
+  <div class="container">
+    <div class="section-header reveal"><h2>核心技术与规模指标</h2><div class="section-line"></div></div>
+    <div class="grid-3 reveal">
+      <div class="card"><h3>剧场数量</h3><p><span class="f-data">21</span> 座</p><p class="f-caption">室内外混合，同时运转</p></div>
+      <div class="card"><h3>夯土墙</h3><p><span class="f-data">328×15</span> 米</p><p class="f-caption">边长328米、高15米的四面围合墙体</p></div>
+      <div class="card"><h3>日演出时长</h3><p><span class="f-data">约1000</span> 分钟</p><p class="f-caption">单日全部剧场合计；剧目单场总时长近800分钟</p></div>
+      <div class="card"><h3>演职人员</h3><p><span class="f-data">近1000</span> 名</p><p class="f-caption">刚性人力成本的主要来源</p></div>
+      <div class="card"><h3>同时容纳</h3><p><span class="f-data">约1万</span> 人</p><p class="f-caption">全部剧场合计容量</p></div>
+      <div class="card"><h3>开城至易主</h3><p><span class="f-data">5</span> 年</p><p class="f-caption">2021年6月开城，2026年7月交易</p></div>
+      <div class="card"><h3>投资强度</h3><p><span class="f-data">¥60亿</span> / 622亩</p><p class="f-caption">折合每亩约965万元，远高于常规文旅小镇</p></div>
+      <div class="card"><h3>门票占比</h3><p><span class="f-data">主导</span></p><p class="f-caption">二消与衍生品收入尚未形成第二支柱</p></div>
+      <div class="card"><h3>景区等级</h3><p><span class="f-data">国家4A</span> 级</p><p class="f-caption">2022年10月获评，开城不足一年半</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 9. FACILITIES ====== -->
+<section class="section section-alt" id="facilities">
+  <div class="container">
+    <div class="section-header reveal"><h2>配套设施体系</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>交通接驳</h3><p class="f-body">距郑州市区约40公里</p><p class="f-caption">位于中牟郑州国际文化创意产业园，主要依靠自驾与旅游大巴，公共交通接驳较弱。</p></div>
+      <div class="card"><h3>预约与排期</h3><p class="f-body">实名预约 · 按节目单行进</p><p class="f-caption">21座剧场同时开演，观众无法全部看完，需在入园时按节目单做取舍，排队时间成为体验的一部分。</p></div>
+      <div class="card"><h3>餐饮</h3><p class="f-body">集中式餐厅为主</p><p class="f-caption">麦浪餐厅等集中供餐，规模与座位数相对剧场容量偏紧，高峰时段压力明显。</p></div>
+      <div class="card"><h3>文创零售</h3><p class="f-body">规模有限</p><p class="f-caption">衍生品开发仍在早期，尚未形成与内容强度匹配的商品体系。</p></div>
+      <div class="card"><h3>夜间运营</h3><p class="f-body">首批国家级夜间文旅消费集聚区</p><p class="f-caption">2021年10月入选。闭园秀在麦田中进行，夜场是全天动线的收尾。</p></div>
+      <div class="card"><h3>住宿</h3><p class="f-body">园区内住宿配套有限</p><p class="f-caption">多数观众当日往返郑州，过夜转化是长期未解的短板，也是二消难起的直接原因。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 10. NEWS ====== -->
+<section class="section" id="news">
+  <div class="container">
+    <div class="section-header reveal"><h2>最新动态与展望</h2><div class="section-line"></div></div>
+    <div class="grid-2 reveal">
+      <div class="card"><h3>30亿元易主</h3><p class="f-body">2026年7月23日，建业地产公告将「只有河南·戏剧幻城」与「建业电影小镇」打包出售给中信资本旗下信宸资本，总价30亿元，其中戏剧幻城作价25亿元、电影小镇5亿元。截至2025年末两项目合并账面净值40.25亿元，交易相当于七五折到八折，建业账面亏损约12.16亿元。</p></div>
+      <div class="card"><h3>运营与创作不变</h3><p class="f-body">交易方案承诺保留全部剧目、创作方向与运营团队，王潮歌仍掌握创作主导权。这说明买方买的是内容资产与运营能力，不是土地与建筑。</p></div>
+      <div class="card"><h3>总导演的「四个错」</h3><p class="f-body">建业文旅总经理姚培在行业会议上复盘，把项目的问题归为四类：选址错，周边没有历史文化资源；投资错，所有咨询机构都测算不可行；形式错，把严肃戏剧作为核心产品；周期错，建了七八年。四条里没有一条指向内容质量。</p></div>
+      <div class="card"><h3>对同类项目的意义</h3><p class="f-body">这个案例把「内容做到顶」和「财务活得下去」彻底分开摆了一次。对正在做同类项目的人来说，可用的结论不是「内容不重要」，而是内容必须配一套能承受刚性成本的结构：要么压低固定人力，要么把二消与过夜做起来，要么接受它是一件需要长期资本的项目。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 11. RESOURCES ====== -->
+<section class="section section-alt" id="resources">
+  <div class="container">
+    <div class="section-header reveal"><h2>延伸资料库</h2><div class="section-line"></div></div>
+    <div class="reveal">
+      <div class="resource-group"><h4>官方与介绍</h4><ul>
+        <li><a href="https://5g.dahe.cn/news/202603232070054" target="_blank" rel="noopener">大河网 — 《只有河南·戏剧幻城》简介</a><span class="tag">项目概况</span></li>
+      </ul></div>
+      <div class="resource-group"><h4>交易与财务</h4><ul>
+        <li><a href="https://www.jiemian.com/article/14845610.html" target="_blank" rel="noopener">界面新闻 — 30亿，信宸资本买走「只有河南」</a></li>
+        <li><a href="http://www.nbd.com.cn/rss/sohu/articles/4505136.html" target="_blank" rel="noopener">每日经济新闻 — 预计亏损超12亿元，建业出售两大文旅项目</a></li>
+        <li><a href="https://m.caijing.com.cn/s/202607/5173183" target="_blank" rel="noopener">财经网 — 胡葆森30亿出售河南文旅资产</a></li>
+      </ul></div>
+      <div class="resource-group"><h4>创作与运营</h4><ul>
+        <li><a href="https://wap.zhengguannews.cn/html/news/60302.html" target="_blank" rel="noopener">正观新闻 — 王潮歌的幻城岁月：带千人入住工地半年</a></li>
+        <li><a href="https://www.hnsjb.cn/content/dianzibao/henanribao/20210304/1037138.html" target="_blank" rel="noopener">河南日报 — 在黄河之滨，见证戏剧的力量</a></li>
+        <li><a href="http://www.catsc.cn/mhlw/wap_doc/30274258.html" target="_blank" rel="noopener">中国旅游协会 — 姚培：从荒芜之地到文旅地标</a></li>
+      </ul></div>
+      <div class="resource-group"><h4>视频</h4><ul>
+        <li><a href="https://search.bilibili.com/all?keyword=只有河南戏剧幻城" target="_blank" rel="noopener">B站 — 只有河南戏剧幻城相关视频</a></li>
+      </ul></div>
+      <p class="f-caption" style="margin-top:1.2rem;">数据核实说明：开城时间、占地、剧场数量、夯土墙尺寸、投资额与交易对价来自建业地产公告及界面新闻、每日经济新闻、财经网报道；客流数据为项目方公开口径，与第三方统计可能存在差异；亏损数字为两项目合并的管理账目估算、未经审计，另有1.48亿元口径，页面取公告的1.18亿元；21座剧场的具体名称与分布未见完整公开清单，空间示意按功能归类绘制，非官方分区；门票价格随节假日浮动，以官方渠道为准。坐标经高德地图POI核对（GCJ-02），非实测。页面数据截至2026年11月。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 12. FLOATING NAVIGATION ====== -->
+<div class="floating-nav">
+  <a href="../" title="返回首页" aria-label="返回首页">&#127968;</a>
+  <a href="#" title="返回顶部" aria-label="返回顶部" id="back-to-top">&#8593;</a>
+</div>
+
+<!-- Visitor Counter -->
+<div class="visitor-counter">
+  <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+  &nbsp;|&nbsp;
+  <span id="busuanzi_container_site_pv">浏览 <span id="busuanzi_value_site_pv"></span> 次</span>
+</div>
+
+<!-- ====== SCRIPTS (China: Gaode tiles use GCJ-02; amap_search.py already returns GCJ-02 — DO NOT convert) ====== -->
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+// 坐标来源：高德 POI 返回 GCJ-02，高德瓦片同为 GCJ-02，直接使用，无需任何坐标转换
+
+var zonesGcj02 = [
+  { name: '只有河南·戏剧幻城<br><small>郑州市中牟县 · 国家4A级景区</small>', lat: 34.799139, lng: 114.002921, color: '#7A4E2D' }
+];
+
+function addZoneMarkers(targetMap, zones) {
+  zones.forEach(function(z) {
+    var label = z.name.replace(/<br><small>.*<\/small>/, '');
+    var icon = L.divIcon({
+      className: 'zone-marker',
+      html: '<div style="background:' + z.color + ';color:#fff;padding:5px 12px;border-radius:16px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.85);font-family:\'DM Sans\',sans-serif;letter-spacing:0.02em;">' + label + '</div>',
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    L.marker([z.lat, z.lng], { icon: icon }).addTo(targetMap).bindPopup(z.name);
+  });
+}
+
+function initMap(mapId, defaultLayer, withBoundary) {
+  var el = document.getElementById(mapId);
+  if (!el) return null;
+  var map = L.map(mapId, { scrollWheelZoom: false }).setView([34.7991, 114.0029], 15);
+
+  var roadLayer = L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}', {
+    subdomains: ['1','2','3','4'],
+    attribution: '&copy; <a href="https://www.amap.com/">高德地图</a>',
+    maxZoom: 18
+  });
+  var satLayer = L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}', {
+    subdomains: ['1','2','3','4'],
+    attribution: '&copy; <a href="https://www.amap.com/">高德地图</a> 卫星',
+    maxZoom: 18
+  });
+
+  if (defaultLayer === 'sat') {
+    satLayer.addTo(map);
+    L.control.layers({ '卫星图': satLayer, '街道图': roadLayer }, null, { position: 'topright' }).addTo(map);
+  } else {
+    roadLayer.addTo(map);
+    L.control.layers({ '街道图': roadLayer, '卫星图': satLayer }, null, { position: 'topright' }).addTo(map);
+  }
+
+  addZoneMarkers(map, zonesGcj02);
+
+  if (withBoundary) {
+    L.circle([34.7991, 114.0029], { radius: 600, color: 'var(--clr-accent)', weight: 2, fill: false, dashArray: '6,4', opacity: 0.5 }).addTo(map);
+  }
+
+  setTimeout(function() { map.invalidateSize(); }, 800);
+  return map;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  initMap('parkmap', 'road', true);
+  initMap('satmap', 'sat', false);
+});
+
+// Scroll reveal
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el) { el.classList.add('visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(function(el) { observer.observe(el); });
+})();
+
+// Back to top
+document.getElementById('back-to-top').addEventListener('click', function(e) {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
